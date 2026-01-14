@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Gallery ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe4f1 50%, #ffd6e8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d4416f;
+            font-size: 3em;
+            margin: 30px 0 10px;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .subtitle {
+            color: #e85d8a;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(212, 65, 111, 0.3);
+            background: white;
+            padding: 15px;
+        }
+
+        #natureImage {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            color: #d4416f;
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff6ba9 0%, #ff9eb5 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 107, 169, 0.4);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 169, 0.6);
+            background: linear-gradient(135deg, #ff5296 0%, #ff8aa8 100%);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .decorative-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .flower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .flower:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .flower:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+        .flower:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 3s; }
+        .flower:nth-child(5) { top: 50%; left: 5%; animation-delay: 1.5s; }
+        .flower:nth-child(6) { top: 60%; right: 8%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .photo-info {
+            margin-top: 15px;
+            color: #e85d8a;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 0 5px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #d4416f;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            #natureImage {
+                height: 300px;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorative-elements">
+        <div class="flower">🌸</div>
+        <div class="flower">🌺</div>
+        <div class="flower">🌷</div>
+        <div class="flower">🦋</div>
+        <div class="flower">🌻</div>
+        <div class="flower">✨</div>
+    </div>
+
+    <div class="container">
+        <h1>Nature's Beauty <span class="heart">💖</span></h1>
+        <p class="subtitle">Discover the magic of nature, one photo at a time</p>
+
+        <div class="image-container">
+            <img id="natureImage" src="https://picsum.photos/800/500" alt="Beautiful Nature">
+        </div>
+
+        <p class="loading" id="loading">Loading your magical photo... ✨</p>
+        
+        <div class="btn-container">
+            <button onclick="getRandomNature()">🌸 New Nature Photo</button>
+            <button onclick="getRandomFlower()">🌺 Random Flower</button>
+            <button onclick="getRandomLandscape()">🏔️ Scenic View</button>
+        </div>
+
+        <p class="photo-info">Click any button to discover new beautiful nature scenes!</p>
+
+        <footer>
+            Made with <span class="heart">💕</span> and nature
+        </footer>
+    </div>
+
+    <script>
+        const imageElement = document.getElementById('natureImage');
+        const loadingElement = document.getElementById('loading');
+
+        // Unsplash API Access Key (free tier - you can replace with your own)
+        const UNSPLASH_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+        
+        // Using Picsum Photos as primary (no API key needed)
+        let imageCounter = 1;
+
+        function showLoading() {
+            loadingElement.classList.add('show');
+        }
+
+        function hideLoading() {
+            loadingElement.classList.remove('show');
+        }
+
+        function getRandomNature() {
+            showLoading();
+            imageCounter++;
+            // Picsum provides random nature images
+            imageElement.src = `https://picsum.photos/800/500?random=${imageCounter}`;
+        }
+
+        function getRandomFlower() {
+            showLoading();
+            imageCounter++;
+            // Using Picsum with blur effect for softer look
+            imageElement.src = `https://picsum.photos/800/500?random=${imageCounter}&grayscale=0`;
+        }
+
+        function getRandomLandscape() {
+            showLoading();
+            imageCounter++;
+            // Different seed for variety
+            imageElement.src = `https://picsum.photos/seed/${Date.now()}/800/500`;
+        }
+
+        // Hide loading when image loads
+        imageElement.addEventListener('load', function() {
+            hideLoading();
+        });
+
+        // Handle image loading errors
+        imageElement.addEventListener('error', function() {
+            hideLoading();
+            console.error('Failed to load image');
+        });
+    </script>
+</body>
+</html>
